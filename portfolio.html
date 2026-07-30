@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>박은경 포트폴리오 | 마케팅 디자인 케이스 스터디</title>
+<meta name="description" content="박은경의 콘텐츠 마케팅 디자인 작업물 포트폴리오" />
+<style>
+  :root {
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --indigo-600: #4f46e5;
+    --indigo-50: #eef2ff;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--white);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+
+  .head {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+
+  .head p {
+    color: var(--slate-500);
+    margin: 0;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .filter-btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: var(--slate-100);
+    color: var(--slate-600);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .filter-btn:hover { background: #e2e8f0; }
+
+  .filter-btn.is-active {
+    background: var(--indigo-600);
+    color: var(--white);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeIn 0.4s ease-out both;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--indigo-600);
+    outline-offset: 2px;
+  }
+
+  .card__thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--slate-100);
+  }
+
+  .card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .card:hover .card__thumb img { transform: scale(1.05); }
+
+  .card__body { padding: 20px; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    background: var(--slate-100);
+    color: var(--slate-600);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .card__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .card__metric {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--indigo-600);
+    margin: 0;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--slate-400);
+    margin-top: 40px;
+  }
+
+  .insta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .insta-link:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Detail modal ---------- */
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+    display: none;
+  }
+
+  .overlay.is-open { display: block; }
+
+  .panel {
+    margin: 0 auto;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1400px;
+    background: var(--white);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .close-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--slate-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+  }
+
+  .close-btn:hover { background: var(--white); color: var(--slate-900); }
+
+  @media (min-width: 1024px) {
+    .close-btn { top: 24px; right: 24px; }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .detail-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .detail-images {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--slate-100);
+    padding: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .detail-images { gap: 16px; padding: 24px; }
+  }
+
+  .detail-images img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+
+  .detail-info {
+    border-top: 1px solid var(--slate-100);
+  }
+
+  @media (min-width: 1024px) {
+    .detail-info {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-top: none;
+      border-left: 1px solid var(--slate-100);
+    }
+  }
+
+  .detail-info__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  @media (min-width: 640px) {
+    .detail-info__inner { padding: 56px 40px; }
+  }
+
+  @media (min-width: 1024px) {
+    .detail-info__inner { padding: 56px 48px; }
+  }
+
+  .detail-category {
+    display: inline-block;
+    background: var(--indigo-50);
+    color: var(--indigo-600);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  .detail-title {
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .detail-period {
+    color: var(--slate-400);
+    font-size: 0.875rem;
+    margin: 8px 0 0;
+  }
+
+  .detail-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-top: 1px solid var(--slate-100);
+    padding-top: 32px;
+    margin-top: 32px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--indigo-600);
+    margin: 0 0 8px;
+  }
+
+  .detail-sections p.body {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--slate-600);
+    margin: 0;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .result-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-100);
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+
+  .result-card .value {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .result-card .label {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    color: var(--slate-500);
+    margin: 4px 0 0;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid var(--slate-100);
+    padding-top: 24px;
+    margin-top: 36px;
+  }
+
+  body.no-scroll { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="head">
+    <h1>박은경 포트폴리오</h1>
+    <p>콘텐츠 마케팅 디자인 작업물을 소개합니다</p>
+    <a
+      class="insta-link"
+      href="https://www.instagram.com/runlife_ek/"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      @runlife_ek 팔로우
+    </a>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" style="display:none;">해당 카테고리의 작업물이 없습니다.</p>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <button type="button" class="close-btn" id="closeBtn" aria-label="닫기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+    <div class="detail-grid">
+      <div class="detail-images" id="detailImages"></div>
+      <div class="detail-info">
+        <div class="detail-info__inner">
+          <span class="detail-category" id="detailCategory"></span>
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <p class="detail-period" id="detailPeriod"></p>
+
+          <div class="detail-sections">
+            <div>
+              <p class="eyebrow">Objective · 목적</p>
+              <p class="body" id="detailObjective"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Target Audience · 타겟</p>
+              <p class="body" id="detailTarget"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Design Strategy · 디자인 전략</p>
+              <p class="body" id="detailStrategy"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Result · 마케팅 성과</p>
+              <div class="results-grid" id="detailResults"></div>
+            </div>
+          </div>
+
+          <div class="detail-tags" id="detailTags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CATEGORIES = ["전체보기", "인스타그램 콘텐츠", "유튜브 썸네일", "상세페이지", "광고 배너", "제안서 디자인"];
+
+  const PORTFOLIO_ITEMS = [
+    {
+      id: 1,
+      category: "인스타그램 콘텐츠",
+      tags: ["#인스타그램", "#이벤트홍보"],
+      title: "여름 시즌 프로모션 캠페인",
+      period: "2025.06 - 2025.07",
+      metric: "클릭률(CTR) 5.2% 달성",
+      thumbnail: "https://placehold.co/640x360/1e293b/ffffff?text=Instagram+Content",
+      images: [
+        "https://placehold.co/1200x1500/1e293b/ffffff?text=Key+Visual",
+        "https://placehold.co/1200x1500/0f172a/ffffff?text=Carousel+1",
+        "https://placehold.co/1200x1500/1e293b/ffffff?text=Carousel+2",
+      ],
+      objective: "여름 성수기 매출 부진 문제를 해결하기 위해, 짧은 프로모션 기간 안에 신규 고객의 유입과 즉각적인 참여를 이끌어낼 인스타그램 캠페인 콘텐츠를 기획했습니다.",
+      target: "20~30대 여성, 트렌드에 민감하고 인스타그램 피드/스토리 소비 빈도가 높은 잠재 고객층",
+      strategy: "여름 시즌의 청량감을 전달하기 위해 시안(#0EA5E9) 계열의 그라데이션을 메인 컬러로 채택했습니다. 타이포그래피는 굵은 산세리프(Pretendard Bold)를 사용해 피드 스크롤 중에도 핵심 메시지가 0.5초 안에 인지되도록 대비를 강하게 설계했습니다.",
+      results: [
+        { label: "클릭률(CTR)", value: "5.2%" },
+        { label: "도달수", value: "48만+" },
+        { label: "참여율", value: "3.8%" },
+      ],
+    },
+    {
+      id: 2,
+      category: "유튜브 썸네일",
+      tags: ["#유튜브", "#썸네일디자인"],
+      title: "브랜드 언박싱 영상 썸네일",
+      period: "2025.03 - 2025.03",
+      metric: "조회율(CTR) 8.7% 달성",
+      thumbnail: "https://placehold.co/640x360/312e81/ffffff?text=YouTube+Thumbnail",
+      images: [
+        "https://placehold.co/1200x675/312e81/ffffff?text=Thumbnail+A",
+        "https://placehold.co/1200x675/1e1b4b/ffffff?text=Thumbnail+B",
+        "https://placehold.co/1200x675/312e81/ffffff?text=Thumbnail+C",
+      ],
+      objective: "기존 썸네일의 낮은 클릭 전환이 문제였습니다. 검색 결과 및 추천 피드에서 경쟁 영상 대비 시선을 먼저 사로잡아 조회수 유입을 늘리는 것이 목표였습니다.",
+      target: "언박싱·리뷰 콘텐츠를 즐겨보는 20대 얼리어답터 및 구독자 그룹",
+      strategy: "인디고(#312E81) 배경 위에 제품을 크게 배치하고, 궁금증을 유발하는 3어절 이하의 카피를 굵은 화이트 타이포그래피로 얹어 모바일 소형 화면에서도 가독성을 확보했습니다.",
+      results: [
+        { label: "클릭률(CTR)", value: "8.7%" },
+        { label: "평균 조회수", value: "12.4만" },
+        { label: "구독 전환", value: "+340" },
+      ],
+    },
+    {
+      id: 3,
+      category: "상세페이지",
+      tags: ["#상세페이지", "#뷰티"],
+      title: "스킨케어 브랜드 상세페이지 리뉴얼",
+      period: "2025.01 - 2025.02",
+      metric: "전환율 3.4% 상승",
+      thumbnail: "https://placehold.co/640x360/155e75/ffffff?text=Product+Detail+Page",
+      images: [
+        "https://placehold.co/1200x1600/155e75/ffffff?text=Hero+Section",
+        "https://placehold.co/1200x1600/0e7490/ffffff?text=Ingredient+Section",
+        "https://placehold.co/1200x1600/155e75/ffffff?text=Review+Section",
+      ],
+      objective: "체류 시간은 길지만 구매로 이어지지 않는 이탈 문제를 해결하기 위해, 성분·효능 정보를 신뢰감 있게 전달하고 구매 결정을 앞당기는 상세페이지 구조로 전면 개편했습니다.",
+      target: "성분과 효능을 꼼꼼히 비교하는 30~40대 스킨케어 관심 고객",
+      strategy: "청록색(#155E75) 톤으로 임상·신뢰의 이미지를 구축하고, 본문은 세리프 대신 가독성 높은 Pretendard Regular를 사용했습니다. 성분표는 표 형태 대신 아이콘 기반 요약 카드로 재구성해 스캔 속도를 높였습니다.",
+      results: [
+        { label: "전환율", value: "3.4%↑" },
+        { label: "평균 체류시간", value: "2분 41초" },
+        { label: "이탈률", value: "18%↓" },
+      ],
+    },
+    {
+      id: 4,
+      category: "광고 배너",
+      tags: ["#광고배너", "#리타겟팅"],
+      title: "리타겟팅 디스플레이 배너 세트",
+      period: "2025.04 - 2025.04",
+      metric: "클릭률(CTR) 4.1% 달성",
+      thumbnail: "https://placehold.co/640x360/7c2d12/ffffff?text=Ad+Banner",
+      images: [
+        "https://placehold.co/1200x628/7c2d12/ffffff?text=Banner+336x280",
+        "https://placehold.co/1200x628/9a3412/ffffff?text=Banner+728x90",
+        "https://placehold.co/1200x628/7c2d12/ffffff?text=Banner+300x250",
+      ],
+      objective: "장바구니에 담고 이탈한 사용자를 다시 전환시키기 위해, 다양한 매체 규격에 대응하는 리타겟팅 배너 세트를 제작해 재방문율을 높이는 것이 목표였습니다.",
+      target: "최근 7일 이내 상품 상세페이지 방문 이력이 있으나 미구매한 잠재 고객",
+      strategy: "긴급성과 혜택을 강조하기 위해 테라코타(#7C2D12) 계열의 따뜻한 컬러와 굵은 헤드라인을 사용했습니다. 규격별로 정보 위계를 3단계로 단순화해 어떤 사이즈에서도 핵심 혜택이 0.3초 내 인지되도록 설계했습니다.",
+      results: [
+        { label: "클릭률(CTR)", value: "4.1%" },
+        { label: "재방문 전환율", value: "6.9%" },
+        { label: "노출수", value: "210만+" },
+      ],
+    },
+    {
+      id: 5,
+      category: "인스타그램 콘텐츠",
+      tags: ["#인스타그램", "#릴스"],
+      title: "신제품 런칭 릴스 시리즈",
+      period: "2025.08 - 2025.09",
+      metric: "도달수 120만+ 달성",
+      thumbnail: "https://placehold.co/640x360/9d174d/ffffff?text=Instagram+Reels",
+      images: [
+        "https://placehold.co/1200x1500/9d174d/ffffff?text=Reels+Cover+1",
+        "https://placehold.co/1200x1500/831843/ffffff?text=Reels+Cover+2",
+        "https://placehold.co/1200x1500/9d174d/ffffff?text=Reels+Cover+3",
+      ],
+      objective: "신제품 인지도가 전무한 상태에서, 짧은 시간 안에 최대한 넓은 잠재 고객층에게 제품을 노출시키고 화제성을 만드는 것이 핵심 과제였습니다.",
+      target: "숏폼 콘텐츠 소비가 활발한 10대 후반~20대 초반 신규 유입층",
+      strategy: "비비드한 마젠타(#9D174D)를 시리즈 전체의 아이덴티티 컬러로 고정해 피드 내 시각적 일관성과 각인 효과를 높였습니다. 커버 타이포그래피는 손글씨풍 굵은 서체로 친근함과 캐주얼한 톤을 강조했습니다.",
+      results: [
+        { label: "총 도달수", value: "120만+" },
+        { label: "공유 수", value: "8,400+" },
+        { label: "팔로워 증가", value: "+2,150" },
+      ],
+    },
+    {
+      id: 6,
+      category: "유튜브 썸네일",
+      tags: ["#유튜브", "#브이로그"],
+      title: "브이로그 채널 썸네일 리디자인",
+      period: "2024.11 - 2024.12",
+      metric: "클릭률(CTR) 6.9% 달성",
+      thumbnail: "https://placehold.co/640x360/365314/ffffff?text=Vlog+Thumbnail",
+      images: [
+        "https://placehold.co/1200x675/365314/ffffff?text=Before",
+        "https://placehold.co/1200x675/3f6212/ffffff?text=After+A",
+        "https://placehold.co/1200x675/365314/ffffff?text=After+B",
+      ],
+      objective: "썸네일 스타일이 영상마다 제각각이라 채널 정체성이 약하다는 문제를 해결하고, 일관된 톤앤매너로 구독자의 재방문율을 높이는 것이 목표였습니다.",
+      target: "일상·여행 브이로그를 정기적으로 시청하는 25~35세 구독자층",
+      strategy: "자연스럽고 편안한 인상을 위해 올리브 그린(#365314) 톤을 채널 전체 톤으로 통일하고, 손 글씨 느낌의 포인트 서체와 정갈한 고딕 서체를 함께 사용해 친근함과 정보 신뢰도를 동시에 확보했습니다.",
+      results: [
+        { label: "클릭률(CTR)", value: "6.9%" },
+        { label: "평균 시청 지속시간", value: "+22%" },
+        { label: "구독 전환", value: "+180" },
+      ],
+    },
+    {
+      id: 7,
+      category: "제안서 디자인",
+      tags: ["#제안서", "#브랜드제안"],
+      title: "브랜드 협업 제안서 디자인",
+      period: "2025.05 - 2025.05",
+      metric: "제안 채택률 100% 달성",
+      thumbnail: "https://placehold.co/640x360/4338ca/ffffff?text=Proposal+Deck",
+      images: [
+        "https://placehold.co/1200x1697/4338ca/ffffff?text=Cover+Page",
+        "https://placehold.co/1200x1697/3730a3/ffffff?text=Strategy+Page",
+        "https://placehold.co/1200x1697/4338ca/ffffff?text=Budget+Page",
+      ],
+      objective: "클라이언트 의사결정권자에게 짧은 미팅 시간 안에 캠페인의 방향성과 기대 효과를 설득력 있게 전달할 수 있는 제안서 디자인이 필요했습니다.",
+      target: "브랜드 마케팅 담당자 및 의사결정권자로 구성된 내부 검토 위원회",
+      strategy: "인디고(#4338CA) 단일 톤으로 전문성과 신뢰를 강조하고, 페이지마다 핵심 메시지를 한 문장으로 요약한 헤드라인 구조를 적용해 빠르게 스캔해도 논리 흐름이 이해되도록 설계했습니다.",
+      results: [
+        { label: "제안 채택률", value: "100%" },
+        { label: "검토 소요시간", value: "-35%" },
+        { label: "후속 계약", value: "2건" },
+      ],
+    },
+  ];
+
+  const filtersEl = document.getElementById("filters");
+  const gridEl = document.getElementById("grid");
+  const emptyEl = document.getElementById("empty");
+  const overlayEl = document.getElementById("overlay");
+  const closeBtn = document.getElementById("closeBtn");
+
+  let activeCategory = "전체보기";
+
+  function renderFilters() {
+    filtersEl.innerHTML = "";
+    CATEGORIES.forEach((category) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (category === activeCategory ? " is-active" : "");
+      btn.textContent = category;
+      btn.addEventListener("click", () => {
+        activeCategory = category;
+        renderFilters();
+        renderGrid();
+      });
+      filtersEl.appendChild(btn);
+    });
+  }
+
+  function renderGrid() {
+    const items =
+      activeCategory === "전체보기"
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+
+    gridEl.innerHTML = "";
+    items.forEach((item, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.style.animationDelay = `${index * 40}ms`;
+
+      card.innerHTML = `
+        <div class="card__thumb">
+          <img src="${item.thumbnail}" alt="${item.title}" />
+        </div>
+        <div class="card__body">
+          <div class="tags">
+            ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+          </div>
+          <h3 class="card__title">${item.title}</h3>
+          <p class="card__metric">${item.metric}</p>
+        </div>
+      `;
+
+      card.addEventListener("click", () => openDetail(item));
+      gridEl.appendChild(card);
+    });
+
+    emptyEl.style.display = items.length === 0 ? "block" : "none";
+  }
+
+  function openDetail(item) {
+    document.getElementById("detailCategory").textContent = item.category;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPeriod").textContent = item.period;
+    document.getElementById("detailObjective").textContent = item.objective;
+    document.getElementById("detailTarget").textContent = item.target;
+    document.getElementById("detailStrategy").textContent = item.strategy;
+
+    const imagesEl = document.getElementById("detailImages");
+    imagesEl.innerHTML = item.images
+      .map((src, i) => `<img src="${src}" alt="${item.title} 결과물 ${i + 1}" />`)
+      .join("");
+
+    const resultsEl = document.getElementById("detailResults");
+    resultsEl.innerHTML = item.results
+      .map(
+        (r) => `
+        <div class="result-card">
+          <p class="value">${r.value}</p>
+          <p class="label">${r.label}</p>
+        </div>`
+      )
+      .join("");
+
+    const tagsEl = document.getElementById("detailTags");
+    tagsEl.innerHTML = item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
+
+    overlayEl.classList.add("is-open");
+    overlayEl.scrollTop = 0;
+    document.body.classList.add("no-scroll");
+  }
+
+  function closeDetail() {
+    overlayEl.classList.remove("is-open");
+    document.body.classList.remove("no-scroll");
+  }
+
+  closeBtn.addEventListener("click", closeDetail);
+  overlayEl.addEventListener("click", (event) => {
+    if (event.target === overlayEl) closeDetail();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlayEl.classList.contains("is-open")) closeDetail();
+  });
+
+  renderFilters();
+  renderGrid();
+</script>
+</body>
+</html>
